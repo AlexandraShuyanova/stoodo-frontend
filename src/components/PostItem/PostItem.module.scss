@@ -132,6 +132,7 @@
   }
 }
 
+/* TODO: limit text on cards, limit title*/
 @media (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr) 110px;
