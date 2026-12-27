@@ -131,3 +131,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 12px;
+  }
+
+  .post {
+    height: 240px;
+  }
+
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}

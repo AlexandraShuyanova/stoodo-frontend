@@ -55,7 +55,7 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
                 <IconButton className={styles.burger} variant='ghost' onClick={() => {setLeftSideBar(!leftSideBar); updateLeftSideBar(!leftSideBar)}}>
                     <MenuIcon/>
                 </IconButton>
-                <Link className={styles.link} href='/'>
+                <Link className={styles.logo} href='/'>
                     STOODO
                 </Link>
             </div>

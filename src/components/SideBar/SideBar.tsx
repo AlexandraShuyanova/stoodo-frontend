@@ -5,7 +5,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import CssBaseline from '@mui/material/CssBaseline';
 import Divider from '@mui/material/Divider';
-import IconButton from '@mui/material/IconButton';
+import {IconButton} from "@/components/UI/IconButton/IconButton";
 import BookmarksOutlinedIcon from '@mui/icons-material/BookmarksOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import NoteAltOutlinedIcon from '@mui/icons-material/NoteAltOutlined';
@@ -17,12 +17,9 @@ import ListItemText from '@mui/material/ListItemText';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import LocalFireDepartmentOutlinedIcon from '@mui/icons-material/LocalFireDepartmentOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import HikingOutlinedIcon from '@mui/icons-material/HikingOutlined';
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
-import Typography from '@mui/material/Typography';
 import {useSelector} from "react-redux";
 import {RootState} from "../../store/store";
+import MenuIcon from "@mui/icons-material/Menu";
 
 interface SideBarProps {
     className?: string
@@ -54,23 +51,41 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
     }
 
     return (
-        <div className={classNames(rootClasses)}>
-            <List className={styles.list}>
-                {menuItems
-                    .filter(item => !item.authOnly || (mounted && isAuth))
-                    .map(({label, href, icon: Icon}) => (
-                        <ListItem key={href} disablePadding>
-                            <Link href={href} passHref>
-                                <ListItemButton>
-                                    <ListItemIcon>
-                                        <Icon/>
-                                    </ListItemIcon>
-                                    <ListItemText primary={label} />
-                                </ListItemButton>
-                            </Link>
-                        </ListItem>
-                    ))}
-            </List>
-        </div>
+        <>
+            <div className={classNames(
+                styles.mobileBlackout,
+                !visible && styles.blackoutInactive
+            )}
+                 onClick={() => setVisible(false)}
+                 aria-hidden="true"
+            />
+            <div className={classNames(rootClasses)}>
+                <div className={styles.mobileHeader}>
+                    <IconButton className={styles.burger} variant='ghost' onClick={() => setVisible(false)}>
+                        <MenuIcon/>
+                    </IconButton>
+                    <Link className={styles.logo} href='/'>
+                        STOODO
+                    </Link>
+                </div>
+                <List className={styles.list}>
+                    {menuItems
+                        .filter(item => !item.authOnly || (mounted && isAuth))
+                        .map(({label, href, icon: Icon}) => (
+                            <ListItem key={href} disablePadding>
+                                <Link href={href} passHref>
+                                    <ListItemButton>
+                                        <ListItemIcon>
+                                            <Icon/>
+                                        </ListItemIcon>
+                                        <ListItemText primary={label} />
+                                    </ListItemButton>
+                                </Link>
+                            </ListItem>
+                        ))}
+                </List>
+            </div>
+        </>
+
     );
 };

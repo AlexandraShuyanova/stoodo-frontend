@@ -1,20 +1,36 @@
 .sidebar {
-    display: flex;
-    width: 250px;
-    position: fixed;
-    height: calc(100vh - 60px);
-    top: 60px;
-    border-right: 1px solid var(--border-color);
-    z-index: 10;
+  display: flex;
+  width: 250px;
+  position: fixed;
+  height: calc(100vh - 60px);
+  top: 64px;
+  border-right: 1px solid var(--border-color);
+  z-index: 10;
+  transform: translateX(0);
+  transition: transform 500ms ease;
+  overflow-y: auto;
 }
 
 .sidebar.inactive{
+  display: flex;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.burger {
+  display: none;
+}
+
+.logo {
+  display: none;
+}
+
+.mobileHeader {
   display: none;
 }
 
 .list{
-  padding-left: 15px;
-  padding-right: 15px;
+  padding: 16px 0 0;
 
   a {
     display: block;
@@ -50,6 +66,102 @@
   :global(.MuiListItemText-primary) {
     font-family: inherit;
     font-size: 16px;
+  }
+}
+
+.mobileBlackout {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+
+    width: min(55vw, 480px);
+    height: 100dvh;
+    padding: 24px 8px 0;
+
+    background: #fff;
+    border: 0;
+
+    transform: translateX(0);
+    transition: transform 250ms ease;
+    overflow-y: auto;
+  }
+
+  .mobileHeader {
+    display: flex;
+  }
+
+  .logo {
+    display: flex;
+    font-size: 18px;
+    line-height: 18px;
+    font-weight: 800;
+    color: black;
+    outline: none;
+    text-decoration: none;
+    font-family: inherit;
+    letter-spacing: .16em;
+  }
+
+  .burger {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    margin-right: 17px;
+    margin-left: 17px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .list {
+    width: 100%;
+    padding-top: 16px;
+
+    :global(.MuiListItemButton-root) {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    :global(.MuiListItemIcon-root) {
+      min-width: 32px;
+    }
+  }
+
+  /* on mobile sidebar moves to the left when closes*/
+  .sidebar.inactive {
+  display: flex;
+  transform: translateX(-100%);
+  pointer-events: none;
+  }
+
+  .list {
+    width: 100%;
+    padding: 12px 8px;
+  }
+
+  /* blackout of the background behind the sidebar */
+  .mobileBlackout {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgb(0 0 0 / 45%);
+    opacity: 1;
+    transition: opacity 250ms ease;
+  }
+
+  .blackoutInactive {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

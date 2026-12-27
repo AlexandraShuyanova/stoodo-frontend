@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   flex-direction: column;
-  width: 940px;
+  width: min(100% - 24px, 940px);
   margin: 0 auto;
   font-family: sans-serif;
   overflow: hidden;
