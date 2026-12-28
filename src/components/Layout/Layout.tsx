@@ -1,6 +1,6 @@
 import {Header} from "@/components/Header/Header"
 import {Footer} from "@/components/Footer/Footer"
-import React, {FC, PropsWithChildren, useState} from "react";
+import React, {FC, PropsWithChildren, useEffect, useState} from "react";
 import {SideBar} from "@/components/SideBar/SideBar"
 import styles from "./Layout.module.scss";
 import {ModalWindow} from "@/components/UI/ModalWindow/ModalWindow";
@@ -21,7 +21,7 @@ export const Layout = ({children, hideRightSidebar = true} : LayoutProps) => {
 
     const[loginModal, setLoginModal] = useState(false)
     const[createPostModal, setCreatePostModal] = useState(false)
-    const[isLeftBarVisible, setLeftBarVisibility] = useState(true)
+    const[isLeftBarVisible, setLeftBarVisibility] = useState(false)
     const modal = useSelector(
         (state: RootState) => state.modal.authModal
     );
@@ -40,6 +40,16 @@ export const Layout = ({children, hideRightSidebar = true} : LayoutProps) => {
     {
         setLeftBarVisibility(value);
     }
+
+    useEffect(() => {
+        const desktop = window.matchMedia("(min-width: 801px)");
+
+        const updateSidebar = () => setLeftBarVisibility(desktop.matches);
+        updateSidebar();
+
+        desktop.addEventListener("change", updateSidebar);
+        return () => desktop.removeEventListener("change", updateSidebar);
+    }, []);
 
     return (
         <div className={styles.container}>

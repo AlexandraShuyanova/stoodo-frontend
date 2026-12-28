@@ -45,7 +45,7 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
 
     const rootClasses = [styles.sidebar, className]
 
-    if(!visible)
+    if (!visible)
     {
         rootClasses.push(styles.inactive)
     }
