@@ -25,7 +25,7 @@ export const PostItem = ({ item } : PostItemProps) => {
     const [isPostMenuOpen, setIsPostMenuOpen] = useState(false);
 
     const content = posts_content?.find((post) => post.is_current_version) ?? posts_content?.[0];
-    const excerpt = content?.text
+    const text = content?.text
         ? content.text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)
         : '';
 
@@ -78,7 +78,7 @@ export const PostItem = ({ item } : PostItemProps) => {
             <div className={styles.body}>
                 <div className={styles.content}>
                     <h3 className={styles.title}>{title}</h3>
-                    {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
+                    {text && <p className={styles.text}>{text}</p>}
                 </div>
 
                 {images?.url && (

@@ -4,6 +4,16 @@
   --white-color: #FFFFFF;
   --text-color: #000000;
   --border-color: #F2F2F2;
+
+  --feed-post-title-size: 22px;
+  --feed-post-text-size: 15px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --feed-post-title-size: clamp(16px, 4vw, 19px);
+    --feed-post-text-size: clamp(13px, 3.4vw, 14px);
+  }
 }
 @font-face {
   font-family: "My Font";

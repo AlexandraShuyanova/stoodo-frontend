@@ -8,6 +8,7 @@
   background: #fff;
   box-shadow: 0 1px 0 rgba(17, 24, 39, 0.03), 0 8px 24px rgba(17, 24, 39, 0.04);
   max-width: 100%;
+  height: 300px;
   cursor: pointer;
   transition: transform .15s ease, box-shadow .15s ease;
 }
@@ -68,23 +69,27 @@
   grid-template-columns: minmax(0, 1fr) 260px;
   gap: 20px;
   align-items: center;
+
+  flex: 1;
+  min-height: 0;
 }
 
 .content {
   min-width: 0;
+  overflow: hidden;
 }
 
 .title {
   margin: 0 0 10px;
-  font-size: 22px;
+  font-size: var(--feed-post-title-size);
   line-height: 1.2;
   font-weight: 700;
   color: #111827;
 }
 
-.excerpt {
+.text {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--feed-post-text-size);
   line-height: 1.55;
   color: #4b5563;
 }
@@ -99,11 +104,8 @@
 }
 
 .footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 2px;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .stats {
@@ -126,13 +128,17 @@
   }
 }
 
-@media (max-width: 1100px) {
+@media (min-width: 601px) and (max-width: 1100px) {
+  .post {
+    height: 300px;
+  }
+
   .body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 22vw, 210px);
+    gap: 16px;
   }
 }
 
-/* TODO: limit text on cards, limit title*/
 @media (max-width: 600px) {
   .body {
     grid-template-columns: minmax(0, 1fr) 110px;
@@ -140,7 +146,7 @@
   }
 
   .post {
-    height: 240px;
+    height: 250px;
   }
 
   .title {
@@ -150,7 +156,7 @@
     overflow: hidden;
   }
 
-  .excerpt {
+  .text {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;

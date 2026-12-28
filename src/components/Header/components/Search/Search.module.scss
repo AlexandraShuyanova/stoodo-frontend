@@ -34,6 +34,9 @@
   color: #555;
 }
 
-@media (max-width: 900px) {
-  .search { width: min(400px, 45vw); }
+@media (max-width: 800px) {
+  .search {
+    width: 100%;
+    min-width: 0;
+  }
 }

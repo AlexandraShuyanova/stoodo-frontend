@@ -50,6 +50,12 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
         rootClasses.push(styles.inactive)
     }
 
+    const closeMobileSidebar = () => {
+        if (window.matchMedia('(max-width: 800px)').matches) {
+            setVisible(false);
+        }
+    };
+
     return (
         <>
             <div className={classNames(
@@ -74,7 +80,7 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
                         .map(({label, href, icon: Icon}) => (
                             <ListItem key={href} disablePadding>
                                 <Link href={href} passHref>
-                                    <ListItemButton>
+                                    <ListItemButton onClick={() => closeMobileSidebar()}>
                                         <ListItemIcon>
                                             <Icon/>
                                         </ListItemIcon>

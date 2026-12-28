@@ -19,6 +19,7 @@
 .sectionCenter {
     display: flex;
     flex: 1;
+    min-width: 0;
     justify-content: flex-start;
     align-items: center;
     padding-left: 25px;
@@ -121,6 +122,30 @@
     font-size: 20px;
     align-items: center;
     justify-content: center;
+}
+
+@media (max-width: 800px) {
+    .header {
+        padding-inline: 12px;
+    }
+
+    .sectionCenter {
+        min-width: 0;
+        padding-left: 8px;
+    }
+
+    .sectionRight {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .sectionRight .loginBtn,
+    .sectionRight .signupBtn {
+        min-height: 32px;
+        padding: 6px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
 }
 
 

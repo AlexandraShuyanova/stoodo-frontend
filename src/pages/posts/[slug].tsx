@@ -18,9 +18,7 @@ const PostPage: NextPage = () => {
                 <meta name="description" content={text.slice(0, 160)} />
                 <meta property="og:title" content={post?.title ?? ""} />
             </Head>
-            <Layout hideRightSidebar>
-                <Post/>
-            </Layout>
+            <Post/>
         </>
     )
 }
