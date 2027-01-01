@@ -4,7 +4,7 @@
   box-sizing: border-box;
   width: min(500px, calc(100vw - 32px));
   padding: 48px 56px 40px;
-  background: #fff;
+  background: var(--page-background);
   border-radius: 12px;
   box-shadow: 0 12px 40px rgba(49, 32, 36, .14);
   color: #161616;
@@ -34,6 +34,33 @@
   display: grid;
   width: 100%;
   gap: 16px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.fieldLabel {
+  color: #5f5f5f;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.fieldHint {
+  margin: 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.error {
+  margin: -18px 0 16px;
+  color: #d93655;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .input {
@@ -94,6 +121,45 @@
 }
 
 @media (max-width: 520px) {
-  .form { padding: 40px 26px 32px; }
-  .fields, .btn, .checkbox { width: 100%; max-width: 300px; }
+  .form {
+    width: 100%;
+    padding: 28px 22px 24px;
+    border-radius: 20px;
+  }
+
+  .form h1 {
+    font-size: 23px;
+  }
+
+  .heading {
+    margin-bottom: 22px;
+  }
+
+  .fields,
+  .btn,
+  .checkbox {
+    width: 100%;
+    max-width: none;
+  }
+
+  .fields {
+    gap: 14px;
+  }
+
+  .input input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .fieldHint {
+    font-size: 12px;
+  }
+
+  .checkbox {
+    margin: 18px 0;
+  }
+
+  .switchMode {
+    margin-top: 20px;
+  }
 }

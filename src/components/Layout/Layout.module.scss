@@ -37,6 +37,14 @@
   transform: translateX(-50%);
 }
 
+@media (max-width: 520px) {
+  .loginModal {
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 600px) {
   .main {
     padding-right: 12px;

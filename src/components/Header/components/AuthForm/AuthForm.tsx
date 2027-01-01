@@ -78,22 +78,30 @@ export const AuthForm = ({ onModeChange, onSuccess }: AuthFormProps) => {
                 <p>Sign in to continue to Stoodo.</p>
             </div>
             <div className={styles.fields}>
-                <TextField
-                    className={styles.input}
-                    name="email"
-                    onChange={handleChange}
-                    type="email"
-                    error={fieldErrors.email}
-                    placeholder="Enter email"
-                />
-                <TextField
-                    className={styles.input}
-                    name="password"
-                    onChange={handleChange}
-                    type="password"
-                    error={fieldErrors.password}
-                    placeholder="Enter password"
-                />
+                <div className={styles.fieldGroup}>
+                    <label className={styles.fieldLabel} htmlFor="login-email">Email</label>
+                    <TextField
+                        id="login-email"
+                        className={styles.input}
+                        name="email"
+                        onChange={handleChange}
+                        type="email"
+                        error={fieldErrors.email}
+                        placeholder="you@example.com"
+                    />
+                </div>
+                <div className={styles.fieldGroup}>
+                    <label className={styles.fieldLabel} htmlFor="login-password">Password</label>
+                    <TextField
+                        id="login-password"
+                        className={styles.input}
+                        name="password"
+                        onChange={handleChange}
+                        type="password"
+                        error={fieldErrors.password}
+                        placeholder="Create a password"
+                    />
+                </div>
             </div>
             {error && (
                 <p role="alert" className={styles.error}>

@@ -9,6 +9,7 @@ interface TextFieldProps {
     value?: string | number,
     onChange?: (e: ChangeEvent<HTMLInputElement>) => void,
     name?: string,
+    id?: string,
     type?: string,
     error?: boolean,
     label?: string,

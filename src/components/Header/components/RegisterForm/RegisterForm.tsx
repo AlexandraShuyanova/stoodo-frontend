@@ -18,10 +18,9 @@ export const RegisterForm = ({ onModeChange, onSuccess }: RegisterFormProps) => 
     const dispatch = useDispatch()
 
     const [register, { isLoading }] = useRegisterMutation()
+    const [error, setError] = React.useState<string | null>(null);
 
     const [formState, setFormState] = React.useState<RegisterRequest>({
-        firstName: '',
-        lastName: '',
         email: '',
         username: '',
         password: '',
@@ -31,6 +30,7 @@ export const RegisterForm = ({ onModeChange, onSuccess }: RegisterFormProps) => 
     const handleChange = ({
                               target: { name, value, checked=false },
                           }: React.ChangeEvent<HTMLInputElement>) => {
+        setError(null);
         if (name=="saveSession")
             setFormState((prev) => ({ ...prev, [name]: checked }))
         else
@@ -44,13 +44,15 @@ export const RegisterForm = ({ onModeChange, onSuccess }: RegisterFormProps) => 
             return
         }
 
+        setError(null);
         try {
             const user = await register(formState).unwrap();
             dispatch(setCredentials(user));
             onSuccess();
-            //window.location.reload()
 
-        } catch (err) {
+
+        } catch (err: any) {
+            setError(err?.data?.error || "Something went wrong");
             dispatch(setCredentials({access_token:null}));
         }
     }
@@ -59,19 +61,26 @@ export const RegisterForm = ({ onModeChange, onSuccess }: RegisterFormProps) => 
         <form className={styles.form} onSubmit={handleRegister}>
             <div className={styles.heading}>
                 <h1>Create your account</h1>
-                <p>Join Stoodo and become part of the student community.</p>
+                <p>Join Stoodo and start sharing your ideas.</p>
             </div>
+            {error && <p role="alert" className={styles.error}>{error}</p>}
             <div className={styles.fields}>
-                <TextField className={styles.input} name="firstName" onChange={handleChange}
-                           type="text" placeholder="Enter first name" />
-                <TextField className={styles.input} name="lastName" onChange={handleChange}
-                           type="text" placeholder="Enter last name" />
-                <TextField className={styles.input} name="email" onChange={handleChange}
-                           type="email" placeholder="Enter email" />
-                <TextField className={styles.input} name="username" onChange={handleChange}
-                           type="text" placeholder="Enter username" />
-                <TextField className={styles.input} name="password" onChange={handleChange}
-                           type="password" placeholder="Enter password" />
+                <div className={styles.fieldGroup}>
+                    <label className={styles.fieldLabel} htmlFor="register-email">Email</label>
+                    <TextField id="register-email" className={styles.input} name="email" onChange={handleChange}
+                               type="email" placeholder="you@example.com" />
+                </div>
+                <div className={styles.fieldGroup}>
+                    <label className={styles.fieldLabel} htmlFor="register-password">Password</label>
+                    <TextField id="register-password" className={styles.input} name="password" onChange={handleChange}
+                               type="password" placeholder="Create a password" />
+                </div>
+                <div className={styles.fieldGroup}>
+                    <label className={styles.fieldLabel} htmlFor="register-username">Username</label>
+                    <TextField id="register-username" className={styles.input} name="username" onChange={handleChange}
+                               type="text" placeholder="e.g. alexandra" />
+                    <p className={styles.fieldHint}>This is how other people will see you on Stoodo.</p>
+                </div>
             </div>
             <div className={styles.checkbox}>
                 <input

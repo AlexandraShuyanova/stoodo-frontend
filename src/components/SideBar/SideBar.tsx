@@ -19,6 +19,7 @@ import LocalFireDepartmentOutlinedIcon from '@mui/icons-material/LocalFireDepart
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import {useSelector} from "react-redux";
 import {RootState} from "../../store/store";
+import {useGetAuthUserQuery} from "../../services/StoodoService";
 import MenuIcon from "@mui/icons-material/Menu";
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -41,6 +42,7 @@ const menuItems = [
 
 export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
     const isAuth = useSelector((state: RootState) => state.auth.isAuth);
+    const {data: authUser} = useGetAuthUserQuery('', {skip: !isAuth});
 
     // the token lives in localStorage, so the server always renders the guest menu;
     // show the auth-only items only after mount, otherwise hydration doesn't match
@@ -80,7 +82,7 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
                 </div>
                 <List className={styles.list}>
                     {menuItems
-                        .filter(item => !item.authOnly || (mounted && isAuth))
+                        .filter(item => !item.authOnly || (mounted && isAuth && Boolean(authUser)))
                         .map(({label, href, icon: Icon}) => (
                             <ListItem key={href} disablePadding>
                                 <Link href={href} passHref>

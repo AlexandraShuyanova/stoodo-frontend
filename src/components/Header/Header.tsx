@@ -5,7 +5,7 @@ import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AddIcon from '@mui/icons-material/Add';
 import Link from 'next/link';
 import {Search} from "./components/Search/Search";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {Button} from "@/components/UI/Button/Button";
 import {useSelector} from "react-redux";
 import {RootState} from "../../store/store";
@@ -22,13 +22,25 @@ interface HeaderProps
     onModeChange: (mode: "login" | "register") => void;
 }
 export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar, onModeChange}: HeaderProps) => {
+    const dispatch = useDispatch();
     const isAuth = useSelector(
         (state: RootState) => state.auth.isAuth
     );
-    const { data: authUser } = useGetAuthUserQuery('', {
+    const { data: authUser, error: authUserError } = useGetAuthUserQuery('', {
         skip: !isAuth,
         refetchOnMountOrArgChange: true,
     });
+
+    useEffect(() => {
+        const status = authUserError && 'status' in authUserError
+            ? authUserError.status
+            : undefined;
+
+        // The API currently returns 400 for invalid/missing auth on user_info.
+        if (typeof status === 'number' && [400, 401, 403].includes(status)) {
+            dispatch(setCredentials({ access_token: null }));
+        }
+    }, [authUserError, dispatch]);
 
     const search = useSelector(
         (state: RootState) => state.search.search
@@ -36,8 +48,6 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
 
     const[leftSideBar, setLeftSideBar] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    const dispatch = useDispatch();
 
     const handleLogout = () => {
         dispatch(setCredentials({ access_token: null }));
