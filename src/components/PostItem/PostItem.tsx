@@ -4,13 +4,22 @@ import IconButton from '@mui/material/IconButton';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
+import DeleteIcon from '@mui/icons-material/Delete';
 import styles from './PostItem.module.scss';
 import { IPost } from "@/types/IPost";
 import {FC, useState} from "react";
 import { useSelector } from "react-redux";
-import { useGetPostStatByIdQuery, useGetUserPostInteractionQuery} from "../../services/StoodoService";
+import {
+    useGetAuthUserQuery,
+    useGetPostStatByIdQuery,
+    useGetUserPostInteractionQuery,
+    useDeletePostMutation
+} from "../../services/StoodoService";
 import { useRouter } from "next/router";
 import { RootState } from "../../store/store";
+import {Button} from "@/components/UI/Button/Button";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import {openAuthModal} from "../../store/authModalSlice";
 
 interface PostItemProps {
     item: IPost;
@@ -18,19 +27,28 @@ interface PostItemProps {
 
 export const PostItem = ({ item } : PostItemProps) => {
     const { id, title, slug, images, owner, posts_content, created_at } = item;
+
     const { data: postStat } = useGetPostStatByIdQuery(id, { skip: !id });
+
     const router = useRouter();
     const isAuth = useSelector((state: RootState) => state.auth.isAuth);
+
+    const { data: authUser } = useGetAuthUserQuery('', { skip: !isAuth });
+    const isAdmin = authUser?.role === 'ADMIN';
+
     const { data: interaction } = useGetUserPostInteractionQuery(id, { skip: !id || !isAuth });
-    const [isPostMenuOpen, setIsPostMenuOpen] = useState(false);
 
     const content = posts_content?.find((post) => post.is_current_version) ?? posts_content?.[0];
     const text = content?.text
         ? content.text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)
         : '';
 
+    const [deletePost] = useDeletePostMutation();
+
     const userName = owner ? `${owner.username}` : 'Unknown author';
     const authorInitial = owner?.username?.[0] ?? 'R';
+
+    const [isPostMenuOpen, setIsPostMenuOpen] = useState(false);
 
     const handleOpenPost = () => {
         router.push(`/posts/${slug}`);
@@ -38,6 +56,20 @@ export const PostItem = ({ item } : PostItemProps) => {
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         event.stopPropagation();
+        setIsPostMenuOpen(prev => !prev);
+    };
+
+    const handleDeletePost = async (
+        event: React.MouseEvent<HTMLButtonElement>
+    ) => {
+        event.stopPropagation();
+
+        try {
+            await deletePost(id).unwrap();
+            setIsPostMenuOpen(false);
+        } catch (error) {
+            console.error('Could not delete post:', error);
+        }
     };
 
     const formatTimeAgo = (value: string | null) => {
@@ -68,13 +100,22 @@ export const PostItem = ({ item } : PostItemProps) => {
                         <div className={styles.time}>{formatTimeAgo(created_at)}</div>
                     </div>
                 </div>
-
                 <IconButton className={styles.moreBtn} aria-label="Post actions"
-                            onClick={() => setIsPostMenuOpen(prev => !prev)}>
+                            onClick={handleMenuClick}>
                     <MoreVertIcon />
                 </IconButton>
+                {isAdmin && isPostMenuOpen && (
+                    <div className={styles.menu} onClick={(event) => event.stopPropagation()}>
+                        <Button
+                            className={styles.deleteAction}
+                            onClick={handleDeletePost}
+                        >
+                            <DeleteIcon className={styles.deleteIcon} fontSize="small" />
+                            Delete post
+                        </Button>
+                    </div>
+                )}
             </div>
-
             <div className={styles.body}>
                 <div className={styles.content}>
                     <h3 className={styles.title}>{title}</h3>

@@ -48,7 +48,6 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
 
     const[leftSideBar, setLeftSideBar] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
     const handleLogout = () => {
         dispatch(setCredentials({ access_token: null }));
         setIsMenuOpen(false);
@@ -83,7 +82,7 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
                 </div>
             :
                 <div className={styles.sectionRight}>
-                    <Button className={styles.createBtn} variant='primary' size='big' aria-label='Create post' onClick={() => updateCreatePostModal(true)}>
+                    <Button className={styles.createBtn} variant='primary' size='big' title="Create post" onClick={() => updateCreatePostModal(true)}>
                         <AddIcon className={styles.addIcon}/>
                         <span className={styles.createLabel}>Create</span>
                     </Button>
@@ -97,8 +96,6 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
                         </Button>
                         {isMenuOpen && (
                             <div className={styles.menu}>
-                                <Button>Profile</Button>
-                                <Button>Settings</Button>
                                 <Button onClick={handleLogout}>Log Out</Button>
                             </div>
                         )}

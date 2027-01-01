@@ -112,6 +112,13 @@ export const stoodoAPI = createApi({
             }),
             invalidatesTags: (result, error, {id}) => [{type: 'Like', id}],
         }),
+        deletePost: build.mutation<void, string> ({
+            query: (id) => ({
+                url: `post/delete_post/${id}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['Posts']
+        }),
         protected: build.mutation<{ message: string }, void>({
             query: () => 'protected',
         }),
@@ -122,7 +129,7 @@ export const { useGetPostsQuery, useGetListNotPublishedQuery,
     useGetUserPostInteractionQuery, useGetTopicsQuery,
     useGetPostStatByIdQuery, useGetPostBySlugQuery, useLoginMutation, useRegisterMutation,
     useProtectedMutation, useCreatePostMutation,
-    useUploadImageMutation, useLikePostMutation,  useGetAuthUserQuery,
+    useUploadImageMutation, useLikePostMutation,  useGetAuthUserQuery, useDeletePostMutation,
     util: { getRunningQueriesThunk }} = stoodoAPI;
 
 //export for SSR

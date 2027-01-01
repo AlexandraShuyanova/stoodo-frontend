@@ -39,6 +39,7 @@
 
 
 .headerRow {
+  position: relative;
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -83,6 +84,46 @@
 .moreBtn {
   flex: none;
   color: #6b7280 !important;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+.menu button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+
+  &:hover {
+    background: #f2ece8;
+  }
+}
+
+.deleteAction {
+  color: var(--primary-hover-color);
+  font-size: 13px;
+  font-weight: 600;
+
+  &:hover {
+    background: #fdeff2;
+  }
+}
+
+.deleteIcon {
+  color: inherit;
 }
 
 .body {
