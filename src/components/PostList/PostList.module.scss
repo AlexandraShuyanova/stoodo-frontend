@@ -1,11 +1,15 @@
+.section {
+  width: 100%;
+  min-width: 0;
+}
+
 .container {
   display: flex;
   justify-content: center;
   flex-direction: column;
-  width: min(100% - 24px, 940px);
+  width: min(100%, 900px);
   margin: 0 auto;
-  font-family: sans-serif;
-  overflow: hidden;
+  font-family: inherit;
 }
 
 .loader {

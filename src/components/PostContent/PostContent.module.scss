@@ -1,34 +1,52 @@
 .postContent {
-  border-radius: 16px;
   display: flex;
   flex-flow: column;
-  padding: 24px 40px;
-  margin-bottom: 28px;
-  background-color: white;
+  width: 100%;
   max-width: 100%;
-  box-shadow: 0 1px 0 rgba(17, 24, 39, 0.03), 0 8px 24px rgba(17, 24, 39, 0.04);
+  margin: 0 0 28px;
+  padding: 18px 0 40px;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 
   img {
     max-width: 100%;
-    height: auto;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0 0 20px;
+  color: #242424;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--primary-hover-color);
   }
 }
 
 .topic {
   align-self: flex-start;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #e4edf9;
+  background: #f3e8e4;
   font-size: 12px;
   font-weight: 600;
   color: #111827;
 }
 
 .title {
-  margin: 0 0 20px !important;
-  font-size: 36px !important;
-  line-height: 1.2 !important;
+  margin: 0 0 18px !important;
+  font-size: clamp(26px, 3vw, 34px) !important;
+  line-height: 1.14 !important;
   font-weight: 700 !important;
   color: #111827;
 }
@@ -37,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .avatar {
@@ -69,12 +87,10 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 8px 0;
-  margin-bottom: 24px;
-  border-top: 1px solid #e5e7eb;
-  border-bottom: 1px solid #e5e7eb;
-  color: #6b7280;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 16px;
+  color: #555;
 }
 
 .actionsSpacer {
@@ -84,7 +100,7 @@
 .actionItem {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 14px;
   line-height: 1;
 }
@@ -92,7 +108,63 @@
 .image {
   display: block;
   width: 100%;
-  margin-bottom: 24px;
-  border-radius: 14px;
-  background: #f3f4f6;
+  aspect-ratio: 2.6 / 1;
+  object-fit: cover;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #f3f0ed;
+}
+
+.cardMainContent {
+  color: #252525;
+  font-size: 16px;
+  line-height: 1.65;
+
+  :global(.MuiCardContent-root) {
+    padding: 0;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  h2,
+  h3,
+  h4 {
+    margin: 24px 0 10px;
+    color: #111827;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 600px) {
+  .postContent {
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+
+  .backLink {
+    margin-bottom: 16px;
+  }
+
+  .title {
+    margin-bottom: 14px !important;
+    font-size: clamp(22px, 6vw, 27px) !important;
+  }
+
+  .actions {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .image {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+
+  .cardMainContent {
+    font-size: 15px;
+    line-height: 1.6;
+  }
 }

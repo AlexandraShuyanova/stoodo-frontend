@@ -29,8 +29,8 @@ export const PostItem = ({ item } : PostItemProps) => {
         ? content.text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)
         : '';
 
-    const authorName = owner ? `${owner.first_name} ${owner.last_name}` : 'Unknown author';
-    const authorInitial = owner?.first_name?.[0] ?? 'R';
+    const userName = owner ? `${owner.username}` : 'Unknown author';
+    const authorInitial = owner?.username?.[0] ?? 'R';
 
     const handleOpenPost = () => {
         router.push(`/posts/${slug}`);
@@ -64,7 +64,7 @@ export const PostItem = ({ item } : PostItemProps) => {
                 <div className={styles.authorBlock}>
                     <Avatar className={styles.avatar}>{authorInitial}</Avatar>
                     <div className={styles.authorMeta}>
-                        <div className={styles.authorName}>{authorName}</div>
+                        <div className={styles.authorName}>{userName}</div>
                         <div className={styles.time}>{formatTimeAgo(created_at)}</div>
                     </div>
                 </div>

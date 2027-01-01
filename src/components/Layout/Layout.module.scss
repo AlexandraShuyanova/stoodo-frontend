@@ -36,3 +36,10 @@
   top: 10%;
   transform: translateX(-50%);
 }
+
+@media (max-width: 600px) {
+  .main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

@@ -20,6 +20,10 @@ import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlin
 import {useSelector} from "react-redux";
 import {RootState} from "../../store/store";
 import MenuIcon from "@mui/icons-material/Menu";
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 
 interface SideBarProps {
     className?: string
@@ -90,6 +94,52 @@ export const SideBar = ({className, visible, setVisible}: SideBarProps) => {
                             </ListItem>
                         ))}
                 </List>
+                <div className={styles.sidebarAbout}>
+                    <p className={styles.sidebarAboutTitle}>STOODO</p>
+                    <p className={styles.sidebarAboutText}>A space for ideas<br />and knowledge.</p>
+                </div>
+                <footer className={styles.sidebarFooter}>
+                    <span className={styles.builtByLabel}>Built by</span>
+                    <a
+                        className={styles.builtByLink}
+                        href="https://www.linkedin.com/in/aleksandra-shuianova"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Aleksandra Shuianova
+                        <OpenInNewIcon aria-hidden="true" />
+                    </a>
+                    <div className={styles.socialLinks}>
+                        <a
+                            className={styles.socialLink}
+                            href="https://github.com/AlexandraShuyanova"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub profile"
+                            title="GitHub"
+                        >
+                            <GitHubIcon />
+                        </a>
+                        <a
+                            className={styles.socialLink}
+                            href="https://www.linkedin.com/in/aleksandra-shuianova"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn profile"
+                            title="LinkedIn"
+                        >
+                            <LinkedInIcon />
+                        </a>
+                        <a
+                            className={styles.socialLink}
+                            href="mailto:alexandra.sh0202@gmail.com"
+                            aria-label="Email Alexandra"
+                            title="Email"
+                        >
+                            <EmailOutlinedIcon />
+                        </a>
+                    </div>
+                </footer>
             </div>
         </>
 

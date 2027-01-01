@@ -9,6 +9,8 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import BookmarkAddOutlinedIcon from '@mui/icons-material/BookmarkAddOutlined';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import Link from 'next/link';
 import styles from './PostContent.module.scss';
 import {IPost} from "@/types/IPost";
 import FavoriteIcon from "@mui/icons-material/Favorite";
@@ -38,8 +40,8 @@ export const PostContent = ({item}: PostContentProps) => {
     const liked = interaction?.liked ?? false;
     const text = posts_content[0]?.text ?? "";
 
-    const authorName = owner ? `${owner.first_name} ${owner.last_name}` : 'Unknown author';
-    const authorInitial = owner?.first_name?.[0] ?? 'R';
+    const userName = owner ? `${owner.username}` : 'Unknown author';
+    const authorInitial = owner?.username?.[0] ?? 'R';
     const createdDate = created_at
         ? new Date(created_at).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'})
         : '';
@@ -75,6 +77,10 @@ export const PostContent = ({item}: PostContentProps) => {
 
     return (
         <Card className={styles.postContent}>
+            <Link href="/" className={styles.backLink}>
+                <ArrowBackIcon fontSize="small" />
+                <span>Back to Home</span>
+            </Link>
             {topic?.topic && <span className={styles.topic}>{topic.topic}</span>}
 
             <Typography variant="h3" component="h1" className={styles.title}>
@@ -84,7 +90,7 @@ export const PostContent = ({item}: PostContentProps) => {
             <div className={styles.authorRow}>
                 <Avatar className={styles.avatar}>{authorInitial}</Avatar>
                 <div className={styles.authorMeta}>
-                    <div className={styles.authorName}>{authorName}</div>
+                    <div className={styles.authorName}>{userName}</div>
                     <div className={styles.date}>{createdDate} · {readMinutes} min read</div>
                 </div>
             </div>

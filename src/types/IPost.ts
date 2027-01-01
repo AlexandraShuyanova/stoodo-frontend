@@ -20,8 +20,7 @@ export interface IPost {
 
     owner: {
         id: string;
-        first_name: string;
-        last_name: string;
+        username: string;
     } | null;
 }
 

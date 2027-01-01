@@ -7,6 +7,9 @@ import {wrapper} from '../store/store'
 import { config } from "@fortawesome/fontawesome-svg-core";
 import Head from "next/head";
 import {Layout} from "@/components/Layout/Layout";
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 // Tell Font Awesome to skip adding the CSS automatically
 // since it's already imported above
 config.autoAddCss = false;
@@ -22,9 +25,11 @@ export default function MyApp({ Component, ...rest }: AppProps) {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             </Head>
             <Provider store={store}>
-                <Layout>
-                    <Component {...pageProps} />
-                </Layout>
+                <div className={inter.className}>
+                    <Layout>
+                        <Component {...pageProps} />
+                    </Layout>
+                </div>
             </Provider>
         </>
     )

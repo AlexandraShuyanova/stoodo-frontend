@@ -42,7 +42,7 @@ export const PostList = () => {
     }, [isFetching, data]);*/
 
     return (
-        <section>
+        <section className={styles.section}>
             <div className={styles.container}>
                 {postList.map(post =>
                     <PostItem

@@ -3,29 +3,23 @@
   --primary-hover-color: #d94f6c;
   --white-color: #FFFFFF;
   --text-color: #000000;
-  --border-color: #F2F2F2;
+  --border-color: #ebe6e2;
+  --page-background: #f8f5f2;
 
-  --feed-post-title-size: 22px;
-  --feed-post-text-size: 15px;
+  --feed-post-title-size: 20px;
+  --feed-post-text-size: 13px;
 }
 
 @media (max-width: 600px) {
   :root {
-    --feed-post-title-size: clamp(16px, 4vw, 19px);
+    --feed-post-title-size: clamp(18px, 4.7vw, 21px);
     --feed-post-text-size: clamp(13px, 3.4vw, 14px);
   }
-}
-@font-face {
-  font-family: "My Font";
-  src: url('/fonts/myfont.woff2') format("woff2");
-  font-weight: 400;
-  font-style: normal;
 }
 
 html {
   height: 100%;
   box-sizing: border-box;
-  font-family: "My Font";
 }
 
 *,
@@ -36,9 +30,22 @@ html {
 
 body {
   margin: 0;
-  min-width: 360px;
+  min-width: 320px;
   min-height: 100%;
-  background: #fafafa;
+  background: var(--page-background);
+  font-family: Arial, sans-serif;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-input,
+.MuiFormLabel-root {
+  font-family: inherit !important;
+}
