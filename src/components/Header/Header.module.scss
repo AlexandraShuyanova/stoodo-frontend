@@ -124,6 +124,10 @@
     justify-content: center;
 }
 
+.createLabel {
+    display: inline;
+}
+
 @media (max-width: 800px) {
     .header {
         padding-inline: 12px;
@@ -131,11 +135,12 @@
 
     .sectionCenter {
         min-width: 0;
-        padding-left: 8px;
+        padding-left: 4px;
     }
 
     .sectionRight {
-        gap: 6px;
+        gap: 4px;
+        margin-left: 8px;
         flex-shrink: 0;
     }
 
@@ -145,6 +150,23 @@
         padding: 6px 10px;
         font-size: 13px;
         white-space: nowrap;
+    }
+
+    .sectionRight .createBtn {
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        min-height: 32px;
+        padding: 0;
+        border-radius: 8px;
+    }
+
+    .sectionRight .addIcon {
+        font-size: 16px;
+    }
+
+    .createLabel {
+        display: none;
     }
 }
 

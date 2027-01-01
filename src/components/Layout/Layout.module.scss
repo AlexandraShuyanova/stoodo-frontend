@@ -33,8 +33,11 @@
 
 .createPostModal {
   left: 50%;
-  top: 10%;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(880px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
 }
 
 @media (max-width: 520px) {
@@ -42,6 +45,11 @@
     width: min(440px, calc(100vw - 24px));
     max-height: calc(100dvh - 24px);
     overflow-y: auto;
+  }
+
+  .createPostModal {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
   }
 }
 

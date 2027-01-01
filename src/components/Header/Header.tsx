@@ -83,13 +83,10 @@ export const Header = ({openLoginModal, updateCreatePostModal, updateLeftSideBar
                 </div>
             :
                 <div className={styles.sectionRight}>
-                    <Button className={styles.createBtn} variant='primary' size='big' onClick={() => updateCreatePostModal(true)}>
+                    <Button className={styles.createBtn} variant='primary' size='big' aria-label='Create post' onClick={() => updateCreatePostModal(true)}>
                         <AddIcon className={styles.addIcon}/>
-                        Create
+                        <span className={styles.createLabel}>Create</span>
                     </Button>
-                    <IconButton className={styles.notificationsBtn} variant='pink'>
-                        <NotificationsNoneIcon/>
-                    </IconButton>
                     <div className={styles.profile}>
                         <Button
                             className={styles.profileBtn}
